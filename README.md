@@ -10,23 +10,19 @@ This project has been fully refactored to a pure Python stack:
 
 ## How to Run Locally
 
-You have a few straightforward options to launch the web application on your machine.
+You need [uv](https://docs.astral.sh/uv/). On a Mac, LightGBM also needs `libomp`, which you install once:
 
-### Option 1: One-Click Run (Windows)
-Simply locate the **`run.bat`** script in the project root directory and double-click it. This script automatically activates the required Python environment and launches the Streamlit application for you in your default web browser.
+```bash
+brew install libomp
+```
 
-### Option 2: Manual Terminal Commands (PowerShell)
-If you prefer running commands manually, the application uses a virtual environment called `.venv`. Open your terminal (PowerShell) inside the project folder and type:
+Then, from the project folder, run:
 
-1. **Activate the Virtual Environment:**
-   ```powershell
-   .\venv\Scripts\activate
-   ```
+```bash
+uv run streamlit run app.py
+```
 
-2. **Start the Streamlit Server:**
-   ```powershell
-   streamlit run app.py
-   ```
+This installs the dependencies into `.venv` on the first run and opens the app in your browser.
 
 ## Model Training & Artifacts
 - To understand the preprocessing logic, refer to `pre-processing.ipynb`.
